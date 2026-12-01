@@ -39,3 +39,6 @@ PROGRAM :
 OUTPUT:
 RESULT:
 The project for responsive web design in creating a clone of dribble.com is completed successfully.
+<img width="1915" height="1020" alt="Screenshot 2026-12-01 204909" src="https://github.com/user-attachments/assets/33e67cc1-cebc-46e5-92f3-e70b5d8e6d2e" />
+<img width="1913" height="1007" alt="Screenshot 2026-12-01 204931" src="https://github.com/user-attachments/assets/ff895cac-f0f9-4f3d-97ca-bb798ed50046" />
+
