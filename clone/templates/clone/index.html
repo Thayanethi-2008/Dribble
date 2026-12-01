@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shotboard - Find your next design inspiration</title>
+  <link rel="stylesheet" href="{% static 'clone/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="/">Shotboard</a>
+    <ul class="nav-links">
+      <li><a href="#shots">Inspiration</a></li>
+      <li><a href="#">Find Work</a></li>
+      <li><a href="#">Learn Design</a></li>
+      <li><a href="#">Go Pro</a></li>
+    </ul>
+    <div class="nav-auth">
+      <a href="#">Sign In</a>
+      <a class="btn btn-pink" href="#">Sign Up</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>What are you working on?</h1>
+    <p>Show and tell for designers.</p>
+    <form class="search" action="/#shots" method="get" role="search">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search shots or designers" aria-label="Search">
+      <button class="btn btn-pink" type="submit">Search</button>
+    </form>
+  </header>
+
+  <div class="filters">
+    <span>Popular &#9662;</span>
+    <span>Shots &#9662;</span>
+    <span>Now &#9662;</span>
+  </div>
+
+  <main id="shots" class="grid">
+    {% for shot in shots %}
+    <div class="shot">
+      <div class="card">
+        <img src="{% static 'clone/shots/' %}{{ shot.image }}" alt="{{ shot.title }}">
+        <div class="stats">
+          <span title="Views">&#128065;&#65038; {{ shot.views }}</span>
+          <span title="Comments">&#128172;&#65038; {{ shot.comments }}</span>
+          <span title="Likes">&#9829; {{ shot.likes }}</span>
+        </div>
+      </div>
+      <div class="designer">
+        <span class="avatar">{{ shot.designer|slice:":1" }}</span>
+        <a href="#">{{ shot.designer }}</a>
+      </div>
+    </div>
+    {% empty %}
+    <p class="empty">No shots found for "{{ query }}". <a href="/">Show all shots</a></p>
+    {% endfor %}
+  </main>
+
+  <section class="cta">
+    <h2>Find your next design inspiration</h2>
+    <a class="btn btn-pink" href="#">Join Shotboard</a>
+    <a class="btn btn-grey" href="#shots">Explore</a>
+  </section>
+
+  <footer>
+    <p>Designed and developed by <strong>{{ student_name }}</strong></p>
+    <p>Register Number: <strong>{{ register_number }}</strong></p>
+  </footer>
+</body>
+</html>
